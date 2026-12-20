@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEXORA-WEATHER | Live Weather</title>
+    <link rel="icon" type="image/png" href="assets/title-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background video -->
+    <video class="background-video" autoplay muted loop playsinline>
+        <source src="assets/background.mp4" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
+
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+    <img src="assets/title-logo.png" alt="GlassWeather Logo">
+    <span>NEXORA WEATHER</span>
+</div>
+            <div class="live-status">
+                <span class="live-dot"></span>
+                LIVE WEATHER
+            </div>
+        </header>
+
+        <!-- Search -->
+        <section class="search-section">
+            <div class="search-box">
+                <span class="search-symbol">⌕</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search city..."
+                    autocomplete="off"
+                >
+
+                <button id="searchBtn">Search</button>
+            </div>
+
+            
+        </section>
+
+        <p id="statusMessage" class="status-message"></p>
+
+        <!-- Single weather card -->
+        <section class="weather-card">
+
+            <div class="weather-main">
+
+                <div class="weather-location">
+                    <p class="section-label">CURRENT CONDITIONS</p>
+
+                    <h1 id="cityName">Detecting location...</h1>
+
+                    <p id="weatherDescription" class="weather-description">
+                        Loading weather...
+                    </p>
+
+                    <p id="currentDate" class="date-text">--</p>
+                </div>
+
+                <div class="temperature-area">
+
+                    <div id="temperature" class="temperature">--°C</div>
+
+                    <div class="temperature-info">
+                        <p>Feels like <strong id="feelsLike">--°C</strong></p>
+                        <p>Min <span id="minTemp">--°C</span></p>
+                        <p>Max <span id="maxTemp">--°C</span></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Atmospheric data -->
+            <div class="atmospheric-heading">
+                <p class="section-label">ATMOSPHERIC DATA</p>
+                <span class="data-indicator">LIVE DATA</span>
+            </div>
+
+            <div class="atmospheric-grid">
+
+                <div class="data-item">
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </div>
+
+                <div class="data-item">
+                    <p>Wind Speed</p>
+                    <h3 id="windSpeed">-- km/h</h3>
+                </div>
+
+                <div class="data-item">
+                    <p>Pressure</p>
+                    <h3 id="pressure">-- hPa</h3>
+                </div>
+
+                <div class="data-item">
+                    <p>Visibility</p>
+                    <h3 id="visibility">-- km</h3>
+                </div>
+
+                <div class="data-item">
+                    <p>Cloud Cover</p>
+                    <h3 id="clouds">--%</h3>
+                </div>
+
+                <div class="data-item">
+                    <p>Wind Direction</p>
+                    <h3 id="windDirection">--</h3>
+                </div>
+
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="sun-info">
+
+                <div class="sun-item">
+                    <p>Sunrise</p>
+                    <h3 id="sunrise">--:--</h3>
+                </div>
+
+                <div class="sun-item">
+                    <p>Sunset</p>
+                    <h3 id="sunset">--:--</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Weather data: Open-Meteo | Location data: OpenStreetMap
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
